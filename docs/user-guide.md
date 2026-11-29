@@ -7,7 +7,7 @@ Employee Attendance and Payroll Processing System (CSENG 407, Project 08)
 | Role | Who | In one sentence |
 |---|---|---|
 | Administrator | System owner | Can do everything, and is the only role that reads the audit log |
-| HR | HR officer | Looks after staff records and attendance, and never sees pay data |
+| HR | HR officer | Looks after staff records, attendance and the organization structure, and never sees pay data |
 | Payroll | Payroll officer | Looks after pay settings, runs payroll and sees all payslips |
 | Employee | Any staff member | Sees only their own attendance and payslips |
 
@@ -17,11 +17,13 @@ Employee Attendance and Payroll Processing System (CSENG 407, Project 08)
 |---|---|---|---|---|
 | View dashboard | Yes | Yes | Yes | Yes |
 | Add, edit, deactivate employees | Yes | Yes | No | No |
+| Manage departments, positions and shifts | Yes | Yes | No | No |
 | Record, edit, delete attendance | Yes | Yes | No | No |
 | View attendance | All | All | All (read only) | Own only |
 | Manage pay rates, allowances, deductions | Yes | No | Yes | No |
 | Create pay periods and run payroll | Yes | No | Yes | No |
 | View payslips | All | No | All | Own only |
+| Download payslips as CSV, print a payslip | Yes | No | Yes | Own only |
 | Absence and lateness report | Yes | Yes | Yes | No |
 | Payroll and overtime reports | Yes | No | Yes | No |
 | Read the audit log | Yes | No | No | No |
@@ -75,7 +77,9 @@ A processed period cannot be run again.
 
 **Add an employee (HR or admin).** Employees, Add employee, fill in the form, Save. The employee number is suggested for you. A new active employee needs a pay rate before the next payroll run, otherwise the run is refused.
 
-**Change an employee's department.** An employee's department follows their position. Open Employees, click **Edit** on the person, choose a **Position** that belongs to the new department, and Save. To add a new department, position or shift, ask an administrator to add it in the database for now (see section 8).
+**Change an employee's department.** An employee's department follows their position. Open Employees, click **Edit** on the person, choose a **Position** that belongs to the new department, and Save.
+
+**Add a department, position or shift (HR or admin).** Open **Organization**. Use the **Departments**, **Positions** and **Shifts** tabs, then **Add**. A position must belong to a department. An item that is still in use, for example a department with positions, cannot be deleted.
 
 **Deactivate a leaver.** Employees, **Deactivate**. They are left out of payroll and cannot receive new attendance. **Reactivate** reverses it.
 
@@ -84,6 +88,10 @@ A processed period cannot be run again.
 **Give a raise (payroll or admin).** Pay setup, Pay rates: edit the current rate and set an **Effective to** date, then add a new rate that starts the next day. The old rate stays as history.
 
 **View an itemized payslip.** Payslips, click **View** on a row.
+
+**Print or save a payslip as PDF.** Open the payslip with **View**, click **Print**, and in the print window choose a printer or **Save as PDF**. Only the payslip is printed, without the menu.
+
+**Download payslips as a spreadsheet.** On **Payslips**, choose a pay period if you want only one, then click **Download CSV**. The file opens in Excel.
 
 ## 7. Messages you may see
 
@@ -94,21 +102,14 @@ A processed period cannot be run again.
 | Cannot record attendance for a terminated employee | Reactivate the employee first |
 | These dates overlap an existing pay period | Pay periods cannot overlap |
 | These dates overlap another rate for the same employee | End the old rate before adding a new one |
+| A department with that name already exists | Names of departments, positions and shifts must be unique |
+| This item is still in use, so it cannot be deleted | Move or remove what depends on it first |
 | Payroll could not be completed, and nothing was saved | A rule failed (for example a missing pay rate). Nothing was half-paid. Fix the cause and run again |
 | You do not have permission to do that | Your role is not allowed to do this |
 
-## 8. Downloading, printing and other limits
+## 8. Current limits
 
-These are not built yet:
-
-- **Download and print.** There is no export or print button yet. For now, use the browser's **Print** (Ctrl+P) and choose **Save as PDF**. The sidebar may appear on the page.
-- **Managing departments, positions and shifts** has no screen yet. An administrator adds them in the Supabase SQL Editor, for example:
-
-```sql
-insert into departments (name) values ('Security');
-insert into positions (title, department_id)
-select 'Security Guard', id from departments where name = 'Security';
-```
-
-- **Managing logins and roles** is done in the Supabase dashboard, as in section 4.
+- **Logins and roles** are managed in the Supabase dashboard, as in section 4. There is no user-management screen and no self-service password reset.
+- **CSV download** is available on the Payslips page only. Other tables can be printed with the browser's Print command.
 - **Correcting a processed payroll** is not available in the application.
+- **Times** are recorded and shown in UTC, which equals Liberian local time.
