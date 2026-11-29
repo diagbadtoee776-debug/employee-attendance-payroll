@@ -299,3 +299,33 @@ a.module:hover { transform: translateY(-2px); border-color: var(--primary); }
 .form-grid .full { grid-column: 1 / -1; }
 .modal-actions { display: flex; justify-content: flex-end; gap: 10px; margin-top: 8px; }
 @media (max-width: 640px) { .form-grid { grid-template-columns: 1fr; } }
+
+/* ---------- Printing ---------- */
+.print-only { display: none; }
+
+@media print {
+  :root {
+    color-scheme: light;
+    --bg: #ffffff;
+    --surface: #ffffff;
+    --surface-2: #f3f4f6;
+    --border: #d1d5db;
+    --text: #000000;
+    --muted: #4b5563;
+    --primary: #1d4ed8;
+    --primary-soft: #e6edfd;
+    --success: #067647;
+    --warn: #93370d;
+    --danger: #b42318;
+  }
+  body { background: #ffffff; color: #000000; }
+  .sidebar, .toolbar, .actions, .modal-actions, .notice-ok, .alert { display: none !important; }
+  .shell { display: block; }
+  .content { max-width: none; padding: 0; }
+  .card { box-shadow: none; }
+  .print-only { display: block; margin-bottom: 8px; font-weight: 700; }
+  /* When a payslip is open, print only the payslip */
+  .content:has(.modal-backdrop) > :not(.modal-backdrop) { display: none !important; }
+  .modal-backdrop { position: static; display: block; padding: 0; background: none; }
+  .modal { max-width: none; max-height: none; overflow: visible; border: 0; box-shadow: none; padding: 0; }
+}

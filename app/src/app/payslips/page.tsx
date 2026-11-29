@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState, type CSSProperties } from "react";
 import { supabase } from "@/lib/supabase";
 import { useAuth } from "@/components/AuthProvider";
 import AppShell from "@/components/AppShell";
+import { downloadCsv } from "@/lib/csv";
 
 type Emp = { employee_no: string; first_name: string; last_name: string };
 type Per = { label: string };
@@ -131,6 +132,28 @@ export default function PayslipsPage() {
     [filtered]
   );
 
+  function exportCsv() {
+    const name =
+      periodFilter === "all"
+        ? "all-periods"
+        : (periods.find((p) => String(p.id) === periodFilter)?.label ?? "period");
+    downloadCsv(
+      `payslips-${name.replace(/\s+/g, "-")}.csv`,
+      ["Period", "Employee no", "Employee", "Regular hours", "Overtime hours", "Gross", "Allowances", "Deductions", "Net pay"],
+      filtered.map((s) => [
+        s.period,
+        s.emp_no,
+        s.emp_name,
+        s.regular.toFixed(2),
+        s.overtime.toFixed(2),
+        s.gross.toFixed(2),
+        s.allowances.toFixed(2),
+        s.deductions.toFixed(2),
+        s.net.toFixed(2),
+      ])
+    );
+  }
+
   return (
     <AppShell
       title={isEmployee ? "My payslips" : "Payslips"}
@@ -187,6 +210,14 @@ export default function PayslipsPage() {
             />
           </label>
         )}
+        <button
+          className="btn outline"
+          style={{ marginLeft: "auto", alignSelf: "end" }}
+          disabled={filtered.length === 0}
+          onClick={exportCsv}
+        >
+          Download CSV
+        </button>
       </div>
 
       <div className="card table-wrap">
@@ -291,6 +322,7 @@ function SlipDetail({ slip, onClose }: { slip: Slip; onClose: () => void }) {
         aria-labelledby="slip-title"
         onClick={(e) => e.stopPropagation()}
       >
+        <p className="print-only">Employee Attendance and Payroll Processing System</p>
         <h2 id="slip-title">Payslip: {slip.period}</h2>
         <p className="cell-sub" style={{ marginBottom: 16 }}>
           {slip.emp_name} · {slip.emp_no} · {hrs(slip.regular)} regular hours, {hrs(slip.overtime)} overtime hours
@@ -355,6 +387,9 @@ function SlipDetail({ slip, onClose }: { slip: Slip; onClose: () => void }) {
         </div>
 
         <div className="modal-actions" style={{ marginTop: 16 }}>
+          <button className="btn outline" onClick={() => window.print()}>
+            Print
+          </button>
           <button className="btn ghost" onClick={onClose}>
             Close
           </button>

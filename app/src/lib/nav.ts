@@ -20,6 +20,7 @@ export const ROLE_LABEL: Record<Role, string> = {
 export const NAV: Record<Role, NavItem[]> = {
   admin: [
     { label: "Employees", href: "/employees", note: "Manage staff records", icon: "users", ready: true },
+    { label: "Organization", href: "/organization", note: "Departments, positions, shifts", icon: "dashboard", ready: true },
     { label: "Attendance", href: "/attendance", note: "Record and review attendance", icon: "clock", ready: true },
     { label: "Pay setup", href: "/pay-setup", note: "Rates, allowances, deductions", icon: "wallet", ready: true },
     { label: "Run payroll", href: "/payroll", note: "Process a pay period", icon: "play", ready: true },
@@ -29,6 +30,7 @@ export const NAV: Record<Role, NavItem[]> = {
   ],
   hr: [
     { label: "Employees", href: "/employees", note: "Manage staff records", icon: "users", ready: true },
+    { label: "Organization", href: "/organization", note: "Departments, positions, shifts", icon: "dashboard", ready: true },
     { label: "Attendance", href: "/attendance", note: "Record and review attendance", icon: "clock", ready: true },
     { label: "Reports", href: "/reports", note: "Absence and lateness reports", icon: "chart", ready: true },
   ],
